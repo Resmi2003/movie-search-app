@@ -58,7 +58,7 @@ function App() {
     <div className="min-h-screen bg-gray-100 flex flex-col items-center justify-center px-4">
 
       {/* Title with responsive icon and text size */}
-      <h1 className="text-2xl sm:text-3xl font-bold text-blue-600 mb-6 flex items-center justify-center gap-2">
+      <h1 className="text-2xl sm:text-3xl font-bold text-blue-600 mb-6 flex items-center justify-center gap-2 text-center">
         <i className="fas fa-film text-red-500 text-3xl sm:text-4xl"></i> 
         Movie Search App
       </h1>
@@ -77,13 +77,16 @@ function App() {
           // When user types, update movie state
           onChange={(e) => setMovie(e.target.value)}
 
+          // Enter key support added
+          onKeyDown={(e) => e.key === "Enter" && searchMovie()}
+
           className="flex-1 px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
         />
 
         {/* Search Button */}
         <button
           onClick={searchMovie} // Call function on click
-          className="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600 transition"
+          className="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600 transition w-full sm:w-auto"
         >
           Search
         </button>
@@ -126,9 +129,9 @@ function App() {
 
           {/* Movie Poster */}
           <img
-            src={data.Poster} // Poster URL from API
+            src={data.Poster !== "N/A" ? data.Poster : "https://via.placeholder.com/300x400"} // Poster URL from API
             alt={data.Title}
-            className="w-full h-80 object-cover rounded-lg mb-4"
+            className="w-full h-64 sm:h-80 object-cover rounded-lg mb-4"
           />
 
           {/* Movie Title */}
